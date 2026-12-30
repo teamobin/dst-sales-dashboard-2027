@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Онлайн-дашборд показателей пяти менеджеров продаж ДСТ за 2027 год.">
+  <title>Продажи ДСТ — дашборд 2027</title>
+  <link rel="stylesheet" href="styles.min.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ДСТ</div>
+        <div>
+          <p class="eyebrow">Продажи ДСТ · 2027</p>
+          <h1>Дашборд по менеджерам</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="status is-loading" id="status" aria-live="polite">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="statusText">Загрузка…</span>
+        </span>
+        <button class="btn" id="refreshBtn" type="button">Обновить</button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow" id="heroTitle">Единая сводка</p>
+        <p>Показатели пяти менеджеров из Google Таблицы «Сводка по менеджерам — 2027». Страница сама обновляет данные из таблицы.</p>
+      </div>
+      <div class="total-card">
+        <span class="total-label">Всего диалогов</span>
+        <strong class="total-value" id="totalDialogs">0</strong>
+        <span class="total-sub" id="managerCount">5 менеджеров · 2027 год</span>
+      </div>
+    </section>
+
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+
+    <section class="kpis" aria-label="Ключевые показатели">
+      <article class="kpi kpi-green">
+        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Предложил гарантию</span></div>
+        <strong class="kpi-value" id="kpiGuarantee">0</strong>
+        <span class="kpi-share" id="shareGuarantee">0% от общего числа диалогов</span>
+      </article>
+      <article class="kpi kpi-yellow">
+        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Отработал возражения по гарантии</span></div>
+        <strong class="kpi-value" id="kpiWorked">0</strong>
+        <span class="kpi-share" id="shareWorked">0% от числа предложений</span>
+      </article>
+      <article class="kpi kpi-red">
+        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Диалогов без отработки возражений по аксессуарам</span></div>
+        <strong class="kpi-value" id="kpiNoAcc">0</strong>
+        <span class="kpi-share" id="shareNoAcc">0% от общего числа диалогов</span>
+      </article>
+      <article class="kpi kpi-blue">
+        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Предложил подарочную упаковку</span></div>
+        <strong class="kpi-value" id="kpiPack">0</strong>
+        <span class="kpi-share" id="sharePack">0% от общего числа диалогов</span>
+      </article>
+    </section>
+
+    <section class="grid" aria-label="Разбор по менеджерам">
+      <article class="panel">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">Сравнение</p>
+            <h2>Менеджеры по показателю</h2>
+          </div>
+        </header>
+        <div class="tabs" role="group" aria-label="Выбор показателя для графика">
+          <button class="tab" type="button" data-metric="guarantee" aria-pressed="true">
+            <span class="swatch" style="--tab-color: #2e9e5b" aria-hidden="true"></span>Гарантия
+          </button>
+          <button class="tab" type="button" data-metric="worked" aria-pressed="false">
+            <span class="swatch" style="--tab-color: #f2c41d" aria-hidden="true"></span>Отработка
+          </button>
+          <button class="tab" type="button" data-metric="noAcc" aria-pressed="false">
+            <span class="swatch" style="--tab-color: #e5484d" aria-hidden="true"></span>Без отработки
+          </button>
+          <button class="tab" type="button" data-metric="pack" aria-pressed="false">
+            <span class="swatch" style="--tab-color: #2f6fed" aria-hidden="true"></span>Упаковка
+          </button>
+        </div>
+        <p class="chart-summary"><strong id="chartMetricLabel">Предложил гарантию</strong> <span id="chartScope">· доля от общего числа диалогов</span></p>
+        <div class="chart" id="chart" aria-live="polite"></div>
+      </article>
+
+      <article class="panel">
+        <header class="panel-head">
+          <div>
+            <p class="eyebrow">Все показатели</p>
+            <h2>Сводка по менеджерам</h2>
+          </div>
+        </header>
+        <div class="table-wrap">
+          <table class="manager-table">
+            <thead>
+              <tr>
+                <th scope="col">Менеджер</th>
+                <th scope="col">Диалоги</th>
+                <th scope="col"><span class="col-dot dot-green" aria-hidden="true"></span>Предложил гарантию<small>% от диалогов</small></th>
+                <th scope="col"><span class="col-dot dot-yellow" aria-hidden="true"></span>Отработал возражения<small>% от предложений</small></th>
+                <th scope="col"><span class="col-dot dot-red" aria-hidden="true"></span>Без отработки<small>% от диалогов</small></th>
+                <th scope="col"><span class="col-dot dot-blue" aria-hidden="true"></span>Подарочная упаковка<small>% от диалогов</small></th>
+              </tr>
+            </thead>
+            <tbody id="managersBody"></tbody>
+          </table>
+        </div>
+        <div class="panel-foot">Без отработки — диалоги, где хотя бы по одному из критериев отработки возражений по аксессуарам стоит «Нет».</div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Источник: <a id="sourceLink" href="https://docs.google.com/spreadsheets/d/1usKDA4f5TsmsgWJkkuvwLWTNVGzeH9NU7Gq34d-QhTQ/edit" target="_blank" rel="noopener">Google Таблица «Сводка по менеджерам — 2027»</a>, лист «Данные».</span>
+      <span id="autoNote">Автообновление: каждые 60 секунд</span>
+    </footer>
+    <noscript><div class="noscript">Для отображения дашборда включите JavaScript.</div></noscript>
+  </div>
+
+  <script src="app.min.js"></script>
+</body>
+</html>
