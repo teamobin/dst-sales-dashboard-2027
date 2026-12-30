@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Онлайн-дашборд показателей пяти менеджеров продаж ДСТ за 2027 год.">
-  <title>Продажи ДСТ — дашборд 2027</title>
+  <meta name="description" content="Дашборд продаж ДСТ: показатели колл-центра за последний заполненный день и сводка по менеджерам.">
+  <title>Продажи ДСТ — дашборд</title>
   <link rel="stylesheet" href="styles.min.css">
   <link rel="stylesheet" href="pulse.css">
 </head>
@@ -14,8 +14,8 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">ДСТ</div>
         <div>
-          <p class="eyebrow">Продажи ДСТ · 2027</p>
-          <h1>Дашборд по менеджерам</h1>
+          <p class="eyebrow">Продажи ДСТ</p>
+          <h1>Дашборд</h1>
         </div>
       </div>
       <div class="topbar-actions">
@@ -27,76 +27,61 @@
       </div>
     </header>
 
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-copy">
-        <p class="eyebrow" id="heroTitle">Единая сводка</p>
-        <p>Показатели пяти менеджеров из Google Таблицы «Сводка по менеджерам — 2027». Страница сама обновляет данные из таблицы.</p>
-      </div>
-      <div class="total-card">
-        <span class="total-label">Всего диалогов</span>
-        <strong class="total-value" id="totalDialogs">0</strong>
-        <span class="total-sub" id="managerCount">5 менеджеров · 2027 год</span>
-      </div>
-    </section>
-
     <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
 
-    <section class="kpis" aria-label="Ключевые показатели">
-      <article class="kpi kpi-green">
-        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Предложил гарантию</span></div>
-        <strong class="kpi-value" id="kpiGuarantee">0</strong>
-        <span class="kpi-share" id="shareGuarantee">0% от общего числа диалогов</span>
-      </article>
-      <article class="kpi kpi-yellow">
-        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Отработал возражения по гарантии</span></div>
-        <strong class="kpi-value" id="kpiWorked">0</strong>
-        <span class="kpi-share" id="shareWorked">0% от числа предложений</span>
-      </article>
-      <article class="kpi kpi-red">
-        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Диалогов без отработки возражений по аксессуарам</span></div>
-        <strong class="kpi-value" id="kpiNoAcc">0</strong>
-        <span class="kpi-share" id="shareNoAcc">0% от общего числа диалогов</span>
-      </article>
-      <article class="kpi kpi-blue">
-        <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Предложил подарочную упаковку</span></div>
-        <strong class="kpi-value" id="kpiPack">0</strong>
-        <span class="kpi-share" id="sharePack">0% от общего числа диалогов</span>
-      </article>
+    <section class="block" aria-labelledby="pulseTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Пульс КЦ</p>
+          <h2 id="pulseTitle">Последний заполненный день</h2>
+        </div>
+      </div>
+
+      <div class="kpis pulse-kpis" aria-label="Показатели за последний заполненный день">
+        <article class="kpi kpi-teal">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Дата</span></div>
+          <strong class="kpi-value is-date" id="pulseDate">—</strong>
+        </article>
+        <article class="kpi kpi-blue">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Входящие</span></div>
+          <strong class="kpi-value" id="pulseIn">0</strong>
+        </article>
+        <article class="kpi kpi-green">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Входящие успешные</span></div>
+          <strong class="kpi-value" id="pulseOkIn">0</strong>
+        </article>
+        <article class="kpi kpi-red">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Пропущенные</span></div>
+          <strong class="kpi-value" id="pulseMiss">0</strong>
+        </article>
+        <article class="kpi kpi-yellow">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>% пропущенных</span></div>
+          <strong class="kpi-value" id="pulseMissPct">0%</strong>
+        </article>
+        <article class="kpi kpi-blue">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Исходящие успешные</span></div>
+          <strong class="kpi-value" id="pulseOut">0</strong>
+        </article>
+        <article class="kpi kpi-neutral">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Менеджеров в смене</span></div>
+          <strong class="kpi-value" id="pulseManagers">0</strong>
+        </article>
+        <article class="kpi kpi-indigo">
+          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Звонков на одного менеджера</span></div>
+          <strong class="kpi-value" id="pulsePerMgr">0</strong>
+        </article>
+      </div>
     </section>
 
-    <section class="grid" aria-label="Разбор по менеджерам">
-      <article class="panel">
-        <header class="panel-head">
-          <div>
-            <p class="eyebrow">Сравнение</p>
-            <h2>Менеджеры по показателю</h2>
-          </div>
-        </header>
-        <div class="tabs" role="group" aria-label="Выбор показателя для графика">
-          <button class="tab" type="button" data-metric="guarantee" aria-pressed="true">
-            <span class="swatch" style="--tab-color: #2e9e5b" aria-hidden="true"></span>Гарантия
-          </button>
-          <button class="tab" type="button" data-metric="worked" aria-pressed="false">
-            <span class="swatch" style="--tab-color: #f2c41d" aria-hidden="true"></span>Отработка
-          </button>
-          <button class="tab" type="button" data-metric="noAcc" aria-pressed="false">
-            <span class="swatch" style="--tab-color: #e5484d" aria-hidden="true"></span>Без отработки
-          </button>
-          <button class="tab" type="button" data-metric="pack" aria-pressed="false">
-            <span class="swatch" style="--tab-color: #2f6fed" aria-hidden="true"></span>Упаковка
-          </button>
+    <section class="block" aria-labelledby="managersTitle">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Сводная таблица менеджеров</p>
+          <h2 id="managersTitle">Показатели по менеджерам</h2>
         </div>
-        <p class="chart-summary"><strong id="chartMetricLabel">Предложил гарантию</strong> <span id="chartScope">· доля от общего числа диалогов</span></p>
-        <div class="chart" id="chart" aria-live="polite"></div>
-      </article>
+      </div>
 
       <article class="panel">
-        <header class="panel-head">
-          <div>
-            <p class="eyebrow">Все показатели</p>
-            <h2>Сводка по менеджерам</h2>
-          </div>
-        </header>
         <div class="table-wrap">
           <table class="manager-table">
             <thead>
@@ -112,85 +97,12 @@
             <tbody id="managersBody"></tbody>
           </table>
         </div>
-        <div class="panel-foot">Без отработки — диалоги, где хотя бы по одному из критериев отработки возражений по аксессуарам стоит «Нет».</div>
       </article>
     </section>
 
-    <section class="pulse-section" aria-labelledby="pulseTitle">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Пульс КЦ · 2026</p>
-          <h2 id="pulseTitle">Звонки колл-центра</h2>
-        </div>
-        <span class="pulse-range" id="pulseRange">Декабрь 2026 · данные по 29.12</span>
-      </div>
-
-      <div class="kpis pulse-kpis" aria-label="Показатели звонков за текущий месяц">
-        <article class="kpi kpi-blue">
-          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Входящие звонки</span></div>
-          <strong class="kpi-value" id="pulseIn">0</strong>
-          <span class="kpi-share" id="pulseInSub">Загрузка…</span>
-        </article>
-        <article class="kpi kpi-green">
-          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Успешные входящие</span></div>
-          <strong class="kpi-value" id="pulseOk">0</strong>
-          <span class="kpi-share" id="pulseOkSub">0% от входящих</span>
-        </article>
-        <article class="kpi kpi-red">
-          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Пропущенные звонки</span></div>
-          <strong class="kpi-value" id="pulseMiss">0</strong>
-          <span class="kpi-share" id="pulseMissSub">0% от входящих</span>
-        </article>
-        <article class="kpi kpi-teal">
-          <div class="kpi-label"><span class="swatch" aria-hidden="true"></span><span>Успешных звонков на менеджера</span></div>
-          <strong class="kpi-value" id="pulsePerMgr">0</strong>
-          <span class="kpi-share" id="pulsePerMgrSub">вход + исход</span>
-        </article>
-      </div>
-
-      <div class="grid pulse-grid" aria-label="Статистика звонков по месяцам">
-        <article class="panel">
-          <header class="panel-head">
-            <div>
-              <p class="eyebrow">Динамика</p>
-              <h2>Пропущенные звонки по месяцам</h2>
-            </div>
-          </header>
-          <p class="chart-summary"><strong>Доля пропущенных</strong> <span>· от входящих звонков</span></p>
-          <div class="chart" id="pulseChart" aria-live="polite"></div>
-        </article>
-
-        <article class="panel">
-          <header class="panel-head">
-            <div>
-              <p class="eyebrow">По месяцам</p>
-              <h2>Звонки и нагрузка</h2>
-            </div>
-          </header>
-          <div class="table-wrap">
-            <table class="manager-table pulse-table">
-              <thead>
-                <tr>
-                  <th scope="col">Месяц</th>
-                  <th scope="col">Входящие</th>
-                  <th scope="col">Пропущенные<small>% от входящих</small></th>
-                  <th scope="col">Успешные входящие</th>
-                  <th scope="col">Исходные успешные</th>
-                  <th scope="col">На менеджера<small>вход + исход</small></th>
-                </tr>
-              </thead>
-              <tbody id="pulseBody"></tbody>
-            </table>
-          </div>
-          <div class="panel-foot">По данным листа «Звонки» таблицы «Пульс КЦ». Март–ноябрь 2026 — сохранённый срез, декабрь обновляется из таблицы автоматически.</div>
-        </article>
-      </div>
-    </section>
-
     <footer class="footer">
-      <span>Источник: <a id="sourceLink" href="https://docs.google.com/spreadsheets/d/1usKDA4f5TsmsgWJkkuvwLWTNVGzeH9NU7Gq34d-QhTQ/edit" target="_blank" rel="noopener">Google Таблица «Сводка по менеджерам — 2027»</a>, лист «Данные».</span>
       <span>Пульс КЦ: <a href="https://docs.google.com/spreadsheets/d/1cQQ2IPH2H1R3KGQzUKrA-aQtxwlBOjorvNrDhSPDX_c/edit?gid=0" target="_blank" rel="noopener">Google Таблица «Пульс КЦ»</a>, лист «Звонки».</span>
-      <span id="autoNote">Автообновление: каждые 60 секунд</span>
+      <span>Менеджеры: <a href="https://docs.google.com/spreadsheets/d/1usKDA4f5TsmsgWJkkuvwLWTNVGzeH9NU7Gq34d-QhTQ/edit" target="_blank" rel="noopener">Google Таблица «Сводка по менеджерам — 2027»</a>, лист «Данные».</span>
     </footer>
     <noscript><div class="noscript">Для отображения дашборда включите JavaScript.</div></noscript>
   </div>
