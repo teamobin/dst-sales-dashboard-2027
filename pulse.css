@@ -1,0 +1,70 @@
+.pulse-section {
+  margin-top: 28px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(21px, 2.4vw, 26px);
+  letter-spacing: -.025em;
+  line-height: 1.15;
+}
+
+.pulse-range {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pulse-kpis {
+  margin-bottom: 18px;
+}
+
+.kpi-teal { --kpi-color: #0f9d9a; }
+
+.pulse-grid {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+}
+
+.pulse-table {
+  min-width: 600px;
+}
+
+.pulse-table td:first-child {
+  font-weight: 700;
+}
+
+.pulse-table .cell-sub {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.pulse-table .pair {
+  gap: 5px;
+}
+
+@media (max-width: 1000px) {
+  .pulse-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .section-head { align-items: flex-start; }
+}
