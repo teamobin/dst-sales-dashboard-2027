@@ -1,5 +1,5 @@
-.pulse-section {
-  margin-top: 28px;
+.block {
+  margin-top: 26px;
 }
 
 .section-head {
@@ -18,53 +18,42 @@
   line-height: 1.15;
 }
 
-.pulse-range {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
+.pulse-kpis {
+  margin-bottom: 0;
 }
 
-.pulse-kpis {
-  margin-bottom: 18px;
+.pulse-kpis .kpi {
+  padding-bottom: 18px;
+}
+
+.pulse-kpis .kpi-label {
+  min-height: 0;
+}
+
+.pulse-kpis .kpi-value {
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.pulse-kpis .kpi-value.is-date {
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: -.03em;
 }
 
 .kpi-teal { --kpi-color: #0f9d9a; }
+.kpi-neutral { --kpi-color: var(--neutral); }
+.kpi-indigo { --kpi-color: #5856d6; }
 
-.pulse-grid {
-  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+.manager-table tr.total-row td {
+  background: var(--soft);
+  border-top: 2px solid var(--line);
+  font-weight: 750;
 }
 
-.pulse-table {
-  min-width: 600px;
-}
-
-.pulse-table td:first-child {
-  font-weight: 700;
-}
-
-.pulse-table .cell-sub {
-  display: block;
-  margin-top: 1px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.pulse-table .pair {
-  gap: 5px;
-}
-
-@media (max-width: 1000px) {
-  .pulse-grid { grid-template-columns: 1fr; }
+.manager-table tr.total-row td:first-child {
+  font-weight: 800;
 }
 
 @media (max-width: 620px) {
   .section-head { align-items: flex-start; }
+  .block { margin-top: 22px; }
 }
